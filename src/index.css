@@ -1,0 +1,168 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap');
+
+:root {
+  /* Paleta Tactile Gamified (Estilo App Interactiva/Duolingo/Flo) */
+  --primary: #FF5A73; /* Rosa Frutilla vibrante y cálido */
+  --primary-dark: #D43952; /* Sombra dura del botón rosa para efecto bloque */
+  --secondary: #FFB347; /* Naranja/Dorado lúdico */
+  --secondary-dark: #DB8C1A;
+  --accent: #2DDBB1; /* Verde Menta Alegre */
+  --accent-dark: #19AD88;
+  --accent-blue: #4EA8DE;
+  
+  /* Ligerísimo arena / crema papel para un fondo cálido natural */
+  --bg-color: #FDF9F3;
+  --dark: #373330; /* Cacao oscuro, muy natural */
+  --text-main: #373330; 
+  --text-muted: #8F8783;
+  --light: #F2EBE5; 
+  --border-color: #E2D7CF; /* Bordes gruesos de los path */
+  
+  /* Fonts: Redondeadas, orgánicas, muy legibles */
+  --font-display: 'Fredoka', sans-serif;
+  --font-body: 'Nunito', sans-serif;
+  
+  /* Sombras Sólidas (Efecto físico 3D sin desenfoques borrosos) */
+  --shadow-sm: 0 4px 0px rgba(226, 215, 207, 1);
+  --shadow-md: 0 6px 0px rgba(226, 215, 207, 1);
+  --shadow-float: 0 8px 24px rgba(0, 0, 0, 0.08); /* Única sombra regular para el popup deslizable */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent; 
+}
+
+html, body {
+  font-family: var(--font-body);
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  line-height: 1.5;
+  overflow: hidden;
+  overscroll-behavior: none; 
+  height: 100dvh;
+  width: 100%;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 600; 
+}
+
+/* DESTRUYENDO LA INTELIGENCIA ARTIFICIAL */
+.animated-bg {
+  display: none !important; /* Adiós burbujas borrosas de Dribbble */
+}
+.glass-panel {
+  /* El glass-panel ahora es un contenedor sólido, grueso y mate */
+  background: #FFFFFF;
+  border: 2px solid var(--border-color);
+  border-radius: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Botón Juguetón Super Táctil */
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  border: 2px solid var(--primary);
+  padding: 16px 28px;
+  border-radius: 20px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.2rem;
+  box-shadow: 0 5px 0px var(--primary-dark);
+  transition: transform 0.1s, box-shadow 0.1s, background 0.2s;
+  cursor: pointer;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+.btn-primary:active {
+  transform: translateY(5px); /* Se hunde */
+  box-shadow: 0 0px 0px var(--primary-dark); /* La sombra desaparece simulando el presionado */
+}
+
+/* Animaciones orgánicas */
+@keyframes popIn {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes bounceSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.btn-primary:active {
+  transform: scale(0.96);
+  box-shadow: 0 4px 8px rgba(240, 78, 89, 0.2);
+}
+
+.btn-secondary {
+  background: var(--card-bg);
+  color: var(--dark);
+  border: 2px solid var(--glass-border);
+  padding: 14px 28px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-secondary:active {
+  transform: scale(0.96);
+  background: rgba(0,0,0,0.05);
+}
+
+/* Animaciones */
+@keyframes slideUpFade {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulsePuff {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.animate-slide-up {
+  animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Base App Layout */
+.app-container {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-y: auto; /* El scroll ocurre aquí adentro, no en la ventana de safari */
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: calc(75px + env(safe-area-inset-bottom)); /* Espacio nav */
+}
+
+.page-container {
+  flex: 1;
+  padding: 20px;
+  max-width: 600px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.loading-screen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--primary);
+  animation: pulsePuff 2s infinite ease-in-out;
+}

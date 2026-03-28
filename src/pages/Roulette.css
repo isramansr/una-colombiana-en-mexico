@@ -1,0 +1,80 @@
+.roulette-wrapper {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  margin: 20px auto;
+  border-radius: 50%;
+  border: 4px solid var(--accent);
+  box-shadow: 0 0 30px rgba(6, 214, 160, 0.4);
+  background: white;
+  overflow: hidden;
+}
+
+.roulette-pointer {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2.5rem;
+  color: red;
+  z-index: 10;
+  text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+.roulette-wheel {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  border-radius: 50%;
+  overflow: hidden;
+  /* This variable will be set in React via transform */
+}
+
+.roulette-slice {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 50%;
+  height: 50%;
+  transform-origin: 0% 100%;
+  clip-path: polygon(100% 0, 0 100%, 100% 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 
+  To make it simpler since clip-path polygons for pie-charts get messy depending on the number of slices:
+  a trick using conic-gradient is cleaner for backgrounds, but we also want the text.
+  For now, we use a basic conic gradient approach for the background and absolute positioned divs for text.
+*/
+.roulette-wheel {
+  background: conic-gradient(
+    var(--primary) 0 90deg,
+    var(--secondary) 90deg 180deg,
+    var(--primary) 180deg 270deg,
+    var(--secondary) 270deg 360deg
+  );
+  /* The number of slices in the example is 4 by default (so 90deg each), adjust depending on prizes size.
+     For a dynamic one, we will use inline style in React for the actual gradient.
+  */
+}
+
+/* Because mapping texts in exact triangular pieces without knowing the length is tough in CSS,
+   we will put the text positioned around the center point. */
+.slice-content {
+  position: absolute;
+  left: 140px; /* middle */
+  top: 140px;  /* middle */
+  width: 120px;
+  height: 20px;
+  line-height: 20px;
+  transform-origin: left center; /* rotate from center of wheel */
+  font-size: 0.8rem;
+  font-weight: bold;
+  /* El estilo inline se encargará del rotado para alinear este div */
+}
+
+.spin-btn {
+  animation: pulsePuff 2s infinite ease-in-out;
+}
